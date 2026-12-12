@@ -12,6 +12,7 @@ import {
   Languages,
   Plus,
   NotebookTabs,
+  Store,
 } from "lucide-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { LinkButton } from "./LinkButton";
@@ -101,6 +102,16 @@ export default function Menu() {
           className="mt-[10px]"
         >
           <BarChart3 className="w-[24px] h-[24px] stroke-[2]" />
+        </LinkButton>
+
+        {/* Brunei commerce button */}
+        <LinkButton
+          to="/brunei"
+          title="Brunei"
+          isActive={pathname.startsWith("/brunei")}
+          className="mt-[10px]"
+        >
+          <Store className="w-[24px] h-[24px] stroke-[2]" />
         </LinkButton>
       </div>
 

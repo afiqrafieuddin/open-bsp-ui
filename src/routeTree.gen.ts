@@ -21,6 +21,7 @@ import { Route as AuthSettingsIndexRouteImport } from './routes/_auth/settings/i
 import { Route as AuthIntegrationsIndexRouteImport } from './routes/_auth/integrations/index'
 import { Route as AuthConversationsIndexRouteImport } from './routes/_auth/conversations/index'
 import { Route as AuthContactsIndexRouteImport } from './routes/_auth/contacts/index'
+import { Route as AuthBruneiIndexRouteImport } from './routes/_auth/brunei/index'
 import { Route as AuthAgentsIndexRouteImport } from './routes/_auth/agents/index'
 import { Route as OnboardWhatsappTokenRouteImport } from './routes/onboard.whatsapp.$token'
 import { Route as OnboardTiktokTokenRouteImport } from './routes/onboard.tiktok.$token'
@@ -32,6 +33,11 @@ import { Route as AuthIntegrationsMediaPreprocessingRouteImport } from './routes
 import { Route as AuthConversationsNewRouteImport } from './routes/_auth/conversations/new'
 import { Route as AuthContactsNewRouteImport } from './routes/_auth/contacts/new'
 import { Route as AuthContactsAddressIdRouteImport } from './routes/_auth/contacts/$addressId'
+import { Route as AuthBruneiSubmissionsRouteImport } from './routes/_auth/brunei/submissions'
+import { Route as AuthBruneiPoolRouteImport } from './routes/_auth/brunei/pool'
+import { Route as AuthBruneiOrdersRouteImport } from './routes/_auth/brunei/orders'
+import { Route as AuthBruneiCatalogueRouteImport } from './routes/_auth/brunei/catalogue'
+import { Route as AuthBruneiAiLogRouteImport } from './routes/_auth/brunei/ai-log'
 import { Route as AuthAgentsNewRouteImport } from './routes/_auth/agents/new'
 import { Route as AuthAgentsAgentIdRouteImport } from './routes/_auth/agents/$agentId'
 import { Route as AuthSettingsWebhooksIndexRouteImport } from './routes/_auth/settings/webhooks/index'
@@ -128,6 +134,11 @@ const AuthContactsIndexRoute = AuthContactsIndexRouteImport.update({
   path: '/contacts/',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthBruneiIndexRoute = AuthBruneiIndexRouteImport.update({
+  id: '/brunei/',
+  path: '/brunei/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthAgentsIndexRoute = AuthAgentsIndexRouteImport.update({
   id: '/agents/',
   path: '/agents/',
@@ -183,6 +194,31 @@ const AuthContactsNewRoute = AuthContactsNewRouteImport.update({
 const AuthContactsAddressIdRoute = AuthContactsAddressIdRouteImport.update({
   id: '/contacts/$addressId',
   path: '/contacts/$addressId',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthBruneiSubmissionsRoute = AuthBruneiSubmissionsRouteImport.update({
+  id: '/brunei/submissions',
+  path: '/brunei/submissions',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthBruneiPoolRoute = AuthBruneiPoolRouteImport.update({
+  id: '/brunei/pool',
+  path: '/brunei/pool',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthBruneiOrdersRoute = AuthBruneiOrdersRouteImport.update({
+  id: '/brunei/orders',
+  path: '/brunei/orders',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthBruneiCatalogueRoute = AuthBruneiCatalogueRouteImport.update({
+  id: '/brunei/catalogue',
+  path: '/brunei/catalogue',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthBruneiAiLogRoute = AuthBruneiAiLogRouteImport.update({
+  id: '/brunei/ai-log',
+  path: '/brunei/ai-log',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthAgentsNewRoute = AuthAgentsNewRouteImport.update({
@@ -404,6 +440,11 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute
   '/agents/$agentId': typeof AuthAgentsAgentIdRoute
   '/agents/new': typeof AuthAgentsNewRoute
+  '/brunei/ai-log': typeof AuthBruneiAiLogRoute
+  '/brunei/catalogue': typeof AuthBruneiCatalogueRoute
+  '/brunei/orders': typeof AuthBruneiOrdersRoute
+  '/brunei/pool': typeof AuthBruneiPoolRoute
+  '/brunei/submissions': typeof AuthBruneiSubmissionsRoute
   '/contacts/$addressId': typeof AuthContactsAddressIdRoute
   '/contacts/new': typeof AuthContactsNewRoute
   '/conversations/new': typeof AuthConversationsNewRoute
@@ -415,6 +456,7 @@ export interface FileRoutesByFullPath {
   '/onboard/tiktok/$token': typeof OnboardTiktokTokenRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/agents': typeof AuthAgentsIndexRoute
+  '/brunei': typeof AuthBruneiIndexRoute
   '/contacts': typeof AuthContactsIndexRoute
   '/conversations': typeof AuthConversationsIndexRoute
   '/integrations': typeof AuthIntegrationsIndexRoute
@@ -464,6 +506,11 @@ export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute
   '/agents/$agentId': typeof AuthAgentsAgentIdRoute
   '/agents/new': typeof AuthAgentsNewRoute
+  '/brunei/ai-log': typeof AuthBruneiAiLogRoute
+  '/brunei/catalogue': typeof AuthBruneiCatalogueRoute
+  '/brunei/orders': typeof AuthBruneiOrdersRoute
+  '/brunei/pool': typeof AuthBruneiPoolRoute
+  '/brunei/submissions': typeof AuthBruneiSubmissionsRoute
   '/contacts/$addressId': typeof AuthContactsAddressIdRoute
   '/contacts/new': typeof AuthContactsNewRoute
   '/conversations/new': typeof AuthConversationsNewRoute
@@ -475,6 +522,7 @@ export interface FileRoutesByTo {
   '/onboard/tiktok/$token': typeof OnboardTiktokTokenRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/agents': typeof AuthAgentsIndexRoute
+  '/brunei': typeof AuthBruneiIndexRoute
   '/contacts': typeof AuthContactsIndexRoute
   '/conversations': typeof AuthConversationsIndexRoute
   '/integrations': typeof AuthIntegrationsIndexRoute
@@ -526,6 +574,11 @@ export interface FileRoutesById {
   '/_auth/': typeof AuthIndexRoute
   '/_auth/agents/$agentId': typeof AuthAgentsAgentIdRoute
   '/_auth/agents/new': typeof AuthAgentsNewRoute
+  '/_auth/brunei/ai-log': typeof AuthBruneiAiLogRoute
+  '/_auth/brunei/catalogue': typeof AuthBruneiCatalogueRoute
+  '/_auth/brunei/orders': typeof AuthBruneiOrdersRoute
+  '/_auth/brunei/pool': typeof AuthBruneiPoolRoute
+  '/_auth/brunei/submissions': typeof AuthBruneiSubmissionsRoute
   '/_auth/contacts/$addressId': typeof AuthContactsAddressIdRoute
   '/_auth/contacts/new': typeof AuthContactsNewRoute
   '/_auth/conversations/new': typeof AuthConversationsNewRoute
@@ -537,6 +590,7 @@ export interface FileRoutesById {
   '/onboard/tiktok/$token': typeof OnboardTiktokTokenRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/_auth/agents/': typeof AuthAgentsIndexRoute
+  '/_auth/brunei/': typeof AuthBruneiIndexRoute
   '/_auth/contacts/': typeof AuthContactsIndexRoute
   '/_auth/conversations/': typeof AuthConversationsIndexRoute
   '/_auth/integrations/': typeof AuthIntegrationsIndexRoute
@@ -588,6 +642,11 @@ export interface FileRouteTypes {
     | '/'
     | '/agents/$agentId'
     | '/agents/new'
+    | '/brunei/ai-log'
+    | '/brunei/catalogue'
+    | '/brunei/orders'
+    | '/brunei/pool'
+    | '/brunei/submissions'
     | '/contacts/$addressId'
     | '/contacts/new'
     | '/conversations/new'
@@ -599,6 +658,7 @@ export interface FileRouteTypes {
     | '/onboard/tiktok/$token'
     | '/onboard/whatsapp/$token'
     | '/agents'
+    | '/brunei'
     | '/contacts'
     | '/conversations'
     | '/integrations'
@@ -648,6 +708,11 @@ export interface FileRouteTypes {
     | '/'
     | '/agents/$agentId'
     | '/agents/new'
+    | '/brunei/ai-log'
+    | '/brunei/catalogue'
+    | '/brunei/orders'
+    | '/brunei/pool'
+    | '/brunei/submissions'
     | '/contacts/$addressId'
     | '/contacts/new'
     | '/conversations/new'
@@ -659,6 +724,7 @@ export interface FileRouteTypes {
     | '/onboard/tiktok/$token'
     | '/onboard/whatsapp/$token'
     | '/agents'
+    | '/brunei'
     | '/contacts'
     | '/conversations'
     | '/integrations'
@@ -709,6 +775,11 @@ export interface FileRouteTypes {
     | '/_auth/'
     | '/_auth/agents/$agentId'
     | '/_auth/agents/new'
+    | '/_auth/brunei/ai-log'
+    | '/_auth/brunei/catalogue'
+    | '/_auth/brunei/orders'
+    | '/_auth/brunei/pool'
+    | '/_auth/brunei/submissions'
     | '/_auth/contacts/$addressId'
     | '/_auth/contacts/new'
     | '/_auth/conversations/new'
@@ -720,6 +791,7 @@ export interface FileRouteTypes {
     | '/onboard/tiktok/$token'
     | '/onboard/whatsapp/$token'
     | '/_auth/agents/'
+    | '/_auth/brunei/'
     | '/_auth/contacts/'
     | '/_auth/conversations/'
     | '/_auth/integrations/'
@@ -860,6 +932,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthContactsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/brunei/': {
+      id: '/_auth/brunei/'
+      path: '/brunei'
+      fullPath: '/brunei'
+      preLoaderRoute: typeof AuthBruneiIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/agents/': {
       id: '/_auth/agents/'
       path: '/agents'
@@ -935,6 +1014,41 @@ declare module '@tanstack/react-router' {
       path: '/contacts/$addressId'
       fullPath: '/contacts/$addressId'
       preLoaderRoute: typeof AuthContactsAddressIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/brunei/submissions': {
+      id: '/_auth/brunei/submissions'
+      path: '/brunei/submissions'
+      fullPath: '/brunei/submissions'
+      preLoaderRoute: typeof AuthBruneiSubmissionsRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/brunei/pool': {
+      id: '/_auth/brunei/pool'
+      path: '/brunei/pool'
+      fullPath: '/brunei/pool'
+      preLoaderRoute: typeof AuthBruneiPoolRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/brunei/orders': {
+      id: '/_auth/brunei/orders'
+      path: '/brunei/orders'
+      fullPath: '/brunei/orders'
+      preLoaderRoute: typeof AuthBruneiOrdersRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/brunei/catalogue': {
+      id: '/_auth/brunei/catalogue'
+      path: '/brunei/catalogue'
+      fullPath: '/brunei/catalogue'
+      preLoaderRoute: typeof AuthBruneiCatalogueRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/brunei/ai-log': {
+      id: '/_auth/brunei/ai-log'
+      path: '/brunei/ai-log'
+      fullPath: '/brunei/ai-log'
+      preLoaderRoute: typeof AuthBruneiAiLogRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/agents/new': {
@@ -1196,6 +1310,11 @@ interface AuthRouteChildren {
   AuthIndexRoute: typeof AuthIndexRoute
   AuthAgentsAgentIdRoute: typeof AuthAgentsAgentIdRoute
   AuthAgentsNewRoute: typeof AuthAgentsNewRoute
+  AuthBruneiAiLogRoute: typeof AuthBruneiAiLogRoute
+  AuthBruneiCatalogueRoute: typeof AuthBruneiCatalogueRoute
+  AuthBruneiOrdersRoute: typeof AuthBruneiOrdersRoute
+  AuthBruneiPoolRoute: typeof AuthBruneiPoolRoute
+  AuthBruneiSubmissionsRoute: typeof AuthBruneiSubmissionsRoute
   AuthContactsAddressIdRoute: typeof AuthContactsAddressIdRoute
   AuthContactsNewRoute: typeof AuthContactsNewRoute
   AuthConversationsNewRoute: typeof AuthConversationsNewRoute
@@ -1203,6 +1322,7 @@ interface AuthRouteChildren {
   AuthIntegrationsNewRoute: typeof AuthIntegrationsNewRoute
   AuthUsageProductIdRoute: typeof AuthUsageProductIdRoute
   AuthAgentsIndexRoute: typeof AuthAgentsIndexRoute
+  AuthBruneiIndexRoute: typeof AuthBruneiIndexRoute
   AuthContactsIndexRoute: typeof AuthContactsIndexRoute
   AuthConversationsIndexRoute: typeof AuthConversationsIndexRoute
   AuthIntegrationsIndexRoute: typeof AuthIntegrationsIndexRoute
@@ -1248,6 +1368,11 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthIndexRoute: AuthIndexRoute,
   AuthAgentsAgentIdRoute: AuthAgentsAgentIdRoute,
   AuthAgentsNewRoute: AuthAgentsNewRoute,
+  AuthBruneiAiLogRoute: AuthBruneiAiLogRoute,
+  AuthBruneiCatalogueRoute: AuthBruneiCatalogueRoute,
+  AuthBruneiOrdersRoute: AuthBruneiOrdersRoute,
+  AuthBruneiPoolRoute: AuthBruneiPoolRoute,
+  AuthBruneiSubmissionsRoute: AuthBruneiSubmissionsRoute,
   AuthContactsAddressIdRoute: AuthContactsAddressIdRoute,
   AuthContactsNewRoute: AuthContactsNewRoute,
   AuthConversationsNewRoute: AuthConversationsNewRoute,
@@ -1256,6 +1381,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthIntegrationsNewRoute: AuthIntegrationsNewRoute,
   AuthUsageProductIdRoute: AuthUsageProductIdRoute,
   AuthAgentsIndexRoute: AuthAgentsIndexRoute,
+  AuthBruneiIndexRoute: AuthBruneiIndexRoute,
   AuthContactsIndexRoute: AuthContactsIndexRoute,
   AuthConversationsIndexRoute: AuthConversationsIndexRoute,
   AuthIntegrationsIndexRoute: AuthIntegrationsIndexRoute,
