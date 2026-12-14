@@ -182,6 +182,128 @@ export function useOrders() {
   });
 }
 
+/**
+ * Payment proof (§3 #6): staff confirm a bank-transfer screenshot.
+ * awaiting_proof -> verified; an order sitting at awaiting_payment also
+ * advances to preparing, which fires the existing order-status template
+ * notification (migration 20261213130000). Guarded on the current
+ * payment_status so a stale click cannot double-confirm. Audit event
+ * actor is the acting agent id (order_events.actor is text).
+ */
+export function useConfirmPaymentProof() {
+  const orgId = useActiveOrgId();
+  const { data: agent } = useCurrentAgent();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (order: OrderRow) => {
+      if (!agent) throw new Error("No agent for the signed-in user");
+      const advance = order.status === "awaiting_payment";
+      const { data, error } = await bruneiFrom("orders")
+        .update({
+          payment_status: "verified",
+          payment_verified_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          ...(advance ? { status: "preparing" } : {}),
+        })
+        .eq("id", order.id)
+        .eq("payment_status", "awaiting_proof")
+        .select("id");
+      if (error) throw error;
+      if ((data?.length ?? 0) === 0) {
+        throw new Error("Proof was already actioned by someone else");
+      }
+      const { error: eventError } = await bruneiFrom("order_events").insert({
+        organization_id: orgId,
+        order_id: order.id,
+        actor: agent.id,
+        event: "payment_verified",
+        from_status: order.status,
+        to_status: advance ? "preparing" : order.status,
+        from_payment_status: "awaiting_proof",
+        to_payment_status: "verified",
+      });
+      if (eventError) throw eventError;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["brunei"] });
+    },
+  });
+}
+
+/**
+ * Reject a payment proof (§3 #6): awaiting_proof -> proof_rejected with
+ * the staff note, an audit event, and an automatic text to the customer
+ * asking them to resend a clearer image (sender null = dispatched by
+ * whatsapp-dispatcher like any staff reply).
+ */
+export function useRejectPaymentProof() {
+  const orgId = useActiveOrgId();
+  const { data: agent } = useCurrentAgent();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: { order: OrderRow; note: string }) => {
+      const { order, note } = args;
+      if (!agent) throw new Error("No agent for the signed-in user");
+      const { data, error } = await bruneiFrom("orders")
+        .update({
+          payment_status: "proof_rejected",
+          payment_note: note,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", order.id)
+        .eq("payment_status", "awaiting_proof")
+        .select("id");
+      if (error) throw error;
+      if ((data?.length ?? 0) === 0) {
+        throw new Error("Proof was already actioned by someone else");
+      }
+      const { error: eventError } = await bruneiFrom("order_events").insert({
+        organization_id: orgId,
+        order_id: order.id,
+        actor: agent.id,
+        event: "payment_proof_rejected",
+        from_status: order.status,
+        to_status: order.status,
+        from_payment_status: "awaiting_proof",
+        to_payment_status: "proof_rejected",
+        note,
+      });
+      if (eventError) throw eventError;
+
+      // Automatic customer notification (best-effort: the rejection itself
+      // is already recorded; a failed text must not undo it).
+      try {
+        const { data: conv } = await bruneiFrom("conversations")
+          .select("organization_address,address,service")
+          .eq("id", order.conversation_id)
+          .maybeSingle();
+        if (conv) {
+          const text =
+            `Maaf, bukti bayaran untuk pesanan ${order.reference} tidak ` +
+            `dapat disahkan${note ? `: ${note}` : ""}. Sila hantar semula ` +
+            `gambar resit yang lebih jelas.`;
+          const { error: msgError } = await bruneiFrom("messages").insert({
+            organization_id: orgId,
+            conversation_id: order.conversation_id,
+            service: conv.service,
+            organization_address: conv.organization_address,
+            conversation_address: order.contact_address ?? conv.address,
+            sender_address: null,
+            agent_id: agent.id,
+            content: { version: "1", type: "text", kind: "text", text },
+          });
+          if (msgError) throw msgError;
+        }
+      } catch {
+        // Notification is best-effort; rejection + audit already landed.
+      }
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["brunei"] });
+    },
+  });
+}
+
 export function useFlowSubmissions() {
   const orgId = useActiveOrgId();
   return useQuery({

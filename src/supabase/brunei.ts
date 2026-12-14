@@ -43,6 +43,7 @@ export interface OrderRow {
   payment_proof_message_id: string | null;
   payment_proof_at: string | null;
   payment_verified_at: string | null;
+  payment_note: string | null;
   notes: string | null;
   created_at: string;
 }
